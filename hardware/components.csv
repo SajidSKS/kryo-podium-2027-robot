@@ -1,0 +1,17 @@
+subsystem,component,quantity,status,notes
+Control,NUCLEO-G474RE,2,baseline,Separate drive and mechanism controllers
+Radio,RadioLink T8FB + R8EF,1,baseline,One transmitter and receiver set
+Sprint,PG36M555-19.2K,4,candidate,Historical integration BOM; confirm actual motors
+Sprint,IBT-2/BTS7960,4,candidate,Historical allocation; verify current and logic compatibility
+Sprint,OE-37 encoder,4,candidate,Confirm output levels and actual fit
+Sprint,BMI088 IMU,1,candidate,Confirm breakout and interface
+Sprint,VL53L1X ToF,2,candidate,Forward range sensing
+Lift,PG36M555-99.5K,1,candidate,Historical lift BOM; check load sizing
+Lift,DS3218 servo,1,candidate,Retention actuator; not a structural support
+Lift,VL53L0X,1,candidate,Position or proximity sensing
+Cycle,RS775 motor,1,candidate,Historical discharge design; confirm revised mechanism
+Cycle,TCRT5000 modules,3,candidate,Historical sensing allocation
+Ascent,Traction motor outputs,2,shared-proposal,Reuse two existing channels; not two extra motors
+Ascent,Dog clutch selectors,2,concept,No production part selected
+Marksman,Catapult actuator and release,,unresolved,Old flywheel BOM no longer assumed valid
+Frame,Aluminium T-slot and sheet,,baseline,Profile sections and sheet thickness unresolved
