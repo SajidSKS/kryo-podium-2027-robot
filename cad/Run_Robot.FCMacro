@@ -1,0 +1,214 @@
+"""Rigid-body poses shared by the FreeCAD dashboard and the numerical audit. Millimetres."""
+import math
+import FreeCAD as App
+V=App.Vector
+X=V(1,0,0)
+Z=V(0,0,1)
+P=App.Placement
+D=(281.,168.)
+B=(151.,151.531740056)
+C=(158.603595045,299.990651559)
+A=(80.,75.)
+HOME=-25.
+R=112.
+L=215.
+GUIDE=335.
+MODES=['Park','Sprint drive','Select climb','Ascent crank','Hook bypass inspection','Lift and fork','Cycle intake','Marksman cradle inspection']
+def spin(center,deg,axis=X):
+    v=V(*center)
+    rot=App.Rotation(axis,deg)
+    return P(v-rot.multVec(v),rot)
+def slide(x=0,y=0,z=0): return P(V(x,y,z),App.Rotation())
+def planar(deg):
+    t=math.radians(deg)
+    y=D[0]+R*math.cos(t); z=D[1]+R*math.sin(t)
+    top=z+math.sqrt(L*L-(GUIDE-y)**2)
+    return y,z,top,math.degrees(math.atan2(top-z,GUIDE-y))
+def config(mode,f):
+    f=max(0,min(1,float(f)))
+    return dict(wheel=720*f if mode=='Sprint drive' else 0,
+                shift=f if mode=='Select climb' else float(mode=='Ascent crank'),
+                crank=360*f if mode=='Ascent crank' else 0,
+                lift=max(0,(f-.27)/.73) if mode=='Lift and fork' else 0,
+                fork=min(1,f/.27) if mode=='Lift and fork' else 0,
+                intake=min(1,f/.52) if mode=='Cycle intake' else 0,
+                extend=max(0,(f-.52)/.48) if mode=='Cycle intake' else 0,
+                roller=720*max(0,(f-.6)/.4) if mode=='Cycle intake' else 0,
+                bypass=70*f if mode=='Hook bypass inspection' else 0,
+                tray=8*f if mode=='Marksman cradle inspection' else 0)
+def transform(k,c):
+    p=k.split(':'); t=p[0]; g=c['crank']; sh=c['shift']
+    if t=='static':return P()
+    if t=='pinion':return spin((0,118,98),-math.degrees(6*sh/6),Z)
+    if t=='frontMotor':return spin((0,163,75),c['wheel'])
+    if t=='wheel': return spin((0,float(p[1]),75),c['wheel'])
+    if t=='collar': return slide(x=-float(p[1])*6*sh).multiply(spin((0,*A),c['wheel']+54*g))
+    if t=='forkShift':return slide(x=-float(p[1])*6*sh)
+    if t=='shaft': 
+        station={'A':A,'B':B,'C':C,'D':D}[p[1]]
+        return spin((0,*station),{'A':54,'B':18,'C':4.5,'D':1}[p[1]]*g)
+    if t=='input': return spin((0,*A),c['wheel']+54*g)
+    if t in ('rod','shoe','nose'):
+        phase=float(p[1]); y,z,h,ang=planar(HOME+phase+g)
+        y0,z0,h0,ang0=planar(HOME+phase)
+        if t=='shoe': return slide(z=h-h0)
+        if t=='nose':return slide(z=h-h0).multiply(spin((0,357,h0-94),-c['bypass']))
+        return slide(y=y-y0,z=z-z0).multiply(spin((0,y0,z0),ang-ang0))
+    if t=='liftStage': return slide(z=196*int(p[1])*c['lift'])
+    if t=='liftFork': return slide(z=588*c['lift']).multiply(spin((0,18,106),90*c['fork']))
+    if t=='liftDrum': return spin((0,45,125),-196*c['lift']/20*180/math.pi)
+    if t in ('ramp','rollers','gate'):
+        # All intake solids follow the same hinge. Telescoping motion uses tray-local coordinates.
+        h=spin((0,324,103),-105*c['intake'])
+        if t=='gate':return h.multiply(spin((0,313,141),-25*c['extend']))
+        i=float(p[1]); travel=67*i*c['extend']
+        h=h.multiply(slide(z=travel))
+        if t=='rollers': h=h.multiply(spin((0,float(p[2]),float(p[3])),c['roller']*float(p[4])))
+        return h
+    if t=='flywheel':return spin((0,278,279),c['roller']*2)
+    if t=='tray':return spin((0,201,109),c['tray'])
+    return P()
+# Solve the equal-height transfer between adjacent 200 mm rungs on the descending branch.
+def handoff_angle():
+    lo,hi=125.,137.
+    for _ in range(42):
+        mid=(lo+hi)/2
+        diff=planar(HOME+mid)[2]-planar(HOME+mid+180)[2]
+        if diff>200:lo=mid
+        else:hi=mid
+    return (lo+hi)/2
+TRANSFER=handoff_angle()
+LADDER='Ascent on four rungs'
+MODES.insert(4,LADDER)
+def anchored(f):
+    f=min(1.,max(0.,f));half=0 if f<.5 else 1
+    g=TRANSFER+360*f
+    h=planar(HOME+g+180*half)[2]-98
+    # Nominal 25 mm rung bears against the 15.6 mm radius inner crown.
+    return g,400+200*half-h-(15.6-12.5),half
+def apply(doc,mode,f):
+    import Part
+    ladder=mode==LADDER
+    c=config('Ascent crank' if ladder else mode,f)
+    dz=0.
+    if ladder:
+        c['crank'],dz,phase=anchored(f)
+    world=slide(z=dz)
+    for o in doc.Objects:
+        if not hasattr(o,'MotionID') or 'test fixture' in o.Label:continue
+        k=o.MotionID
+        if k.startswith('line:'):
+            _,xs,ys,ls,left,right=k.split(':');low=float(ls)+196*int(left)*c['lift']
+            top=365+196*int(right)*c['lift']
+            # Keep object-local BRep unplaced so moving the whole robot is reversible.
+            if _line_cache.get((doc.Name,o.Name))!=(low,top):
+                o.Placement=P()
+                o.Shape=Part.makeCompound([Part.makeCylinder(.85,top-low,V(float(xs),float(ys),low),Z)])
+                _line_cache[(doc.Name,o.Name)]=(low,top)
+            pose=world
+        else:pose=world.multiply(transform(k,c))
+        if not o.Placement.isSame(pose,1.e-8):o.Placement=pose
+    return c
+_line_cache={}
+from pathlib import Path
+import FreeCADGui as Gui
+try:
+    from PySide import QtCore,QtWidgets
+except ImportError:
+    from PySide2 import QtCore,QtWidgets
+def open_robot():
+    def ours(d):return d is not None and any(getattr(o,'MotionID','')=='shaft:D' for o in d.Objects)
+    d=App.ActiveDocument
+    if ours(d):return d
+    for candidate in App.listDocuments().values():
+        if ours(candidate):
+            App.setActiveDocument(candidate.Name);return candidate
+    near=Path(globals().get('__file__','') or '.').resolve().parent/'PODIUM_Wheel_PTO.FCStd'
+    if near.is_file():return App.openDocument(str(near))
+    f=QtWidgets.QFileDialog.getOpenFileName(Gui.getMainWindow(),'Open the supplied PODIUM model','','FreeCAD (*.FCStd)')[0]
+    if not f:return None
+    d=App.openDocument(f)
+    if not ours(d):raise ValueError('Choose PODIUM_Wheel_PTO.FCStd from the extracted bundle.')
+    return d
+class MotionPanel(QtWidgets.QDialog):
+    def __init__(self,d):
+        super().__init__(Gui.getMainWindow(),QtCore.Qt.Tool)
+        self.doc=d
+        self.setWindowTitle('PODIUM · mechanism playback')
+        self.setMinimumWidth(365)
+        self.field=next(o for o in d.Objects if 'test fixture' in o.Label)
+        self.parts=[o for o in d.Objects if hasattr(o,'MotionID')]
+        self.original={o.Name:o.ViewObject.Visibility for o in self.parts}
+        column=QtWidgets.QVBoxLayout(self)
+        self.mode=QtWidgets.QComboBox();self.mode.addItems(MODES);column.addWidget(self.mode)
+        self.slider=QtWidgets.QSlider(QtCore.Qt.Horizontal);self.slider.setRange(0,360);column.addWidget(self.slider)
+        row=QtWidgets.QHBoxLayout();column.addLayout(row)
+        self.play=QtWidgets.QPushButton('Play');self.play.setCheckable(True);row.addWidget(self.play)
+        btn=QtWidgets.QPushButton('Park');row.addWidget(btn)
+        fit=QtWidgets.QPushButton('Fit view');row.addWidget(fit)
+        self.cut=QtWidgets.QCheckBox('Show wheel drive and Ascent only');column.addWidget(self.cut)
+        self.showfield=QtWidgets.QCheckBox('Show nominal ladder');column.addWidget(self.showfield)
+        self.status=QtWidgets.QLabel();self.status.setWordWrap(True);self.status.setMinimumHeight(58);column.addWidget(self.status)
+        self.timer=QtCore.QTimer(self);self.timer.setInterval(45);self.timer.timeout.connect(self.tick)
+        self.slider.valueChanged.connect(self.draw);self.mode.currentIndexChanged.connect(self.change)
+        self.play.toggled.connect(self.toggle);btn.clicked.connect(self.park);fit.clicked.connect(self.fit)
+        self.cut.toggled.connect(self.visibility);self.showfield.toggled.connect(self.visibility)
+        self.draw()
+    def live(self):
+        if self.doc.Name not in App.listDocuments():self.timer.stop();return False
+        return True
+    def draw(self,*args):
+        if not self.live():return
+        m=self.mode.currentText();f=self.slider.value()/360.
+        c=apply(self.doc,m,f)
+        msgs={'Park':'Parked inspection pose.',
+              'Sprint drive':'All four wheels turn. Both collars engage their wheel outputs.',
+              'Select climb':('DRIVE → disengaging' if f<.35 else 'NEUTRAL gap' if f<.65 else 'Engaging → CLIMB')+' · wheel and crank commands held at zero.',
+              'Ascent crank':'Both inputs %.1f turns · crank %.0f° · wheel hubs stationary.'%(54*f,360*f),
+              'Hook bypass inspection':'Passive hook articulation %.0f° about its real pivot. Sweep is prescribed for inspection.'%c['bypass'],
+              LADDER:'Nominal rung-position study · body datum %.1f mm. Handoff assumes the incoming hooks seat. Passive avoidance and load retention require testing.'%anchored(f)[1],
+              'Lift and fork':'Fork %.0f° · carriage rise %.0f mm.'%(90*c['fork'],588*c['lift']),
+              'Cycle intake':'Tray %.0f° · extension %.0f mm. Rollers, gate and outlet show the drive sequence.'%(105*c['intake'],134*c['extend']),
+              'Marksman cradle inspection':'Unloaded arm and cradle tilt %.1f° for clearance inspection.'%c['tray']}
+        self.status.setText(msgs[m])
+    def visibility(self,*args):
+        if not self.live():return
+        for o in self.parts:
+            if o==self.field:continue
+            groups=[g.Label[:2] for g in o.InList if g.TypeId=='App::DocumentObjectGroup']
+            visible=not self.cut.isChecked() or any(n in ['01','02','03','04'] for n in groups)
+            if o.ViewObject.Visibility!=visible:o.ViewObject.Visibility=visible
+        self.field.ViewObject.Visibility=self.showfield.isChecked()
+        Gui.updateGui()
+    def change(self,*args):
+        self.play.setChecked(False);self.slider.setValue(0)
+        self.showfield.setChecked(self.mode.currentText()==LADDER)
+        self.draw()
+        if self.mode.currentText()==LADDER:self.fit()
+    def toggle(self,v):
+        if v and self.mode.currentText()=='Park':self.mode.setCurrentText('Sprint drive');self.play.setChecked(True)
+        if v:
+            if self.slider.value()==360:self.slider.setValue(0)
+            self.timer.start()
+        else:self.timer.stop()
+        self.play.setText('Pause' if v else 'Play')
+    def tick(self):
+        n=min(360,self.slider.value()+3);self.slider.setValue(n)
+        if n==360:self.play.setChecked(False)
+    def park(self):
+        self.play.setChecked(False);self.mode.setCurrentText('Park');self.slider.setValue(0);self.draw()
+    def fit(self):
+        if self.live():Gui.activeDocument().activeView().fitAll()
+    def closeEvent(self,event):
+        self.timer.stop()
+        if self.live():
+            apply(self.doc,'Park',0)
+            for o in self.parts:o.ViewObject.Visibility=self.original[o.Name]
+        event.accept()
+def launch():
+    existing=getattr(Gui,'podiumMotionPanel',None)
+    if existing is not None:existing.close()
+    d=open_robot()
+    if d:
+        dialog=MotionPanel(d);Gui.podiumMotionPanel=dialog;dialog.show();dialog.raise_()
+launch()
