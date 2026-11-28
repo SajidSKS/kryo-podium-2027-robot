@@ -1,0 +1,8 @@
+File_Ref,Process,Material_Stock,Thickness_Qty,Est_Weight_kg,Tolerance
+CAD/DXF/CH_BasePlate_5052_2.0mm.dxf,Fiber Laser,Al 5052-H32 Sheet,2.0 mm x 1,0.268,+/-0.15 mm
+CAD/DXF/CH_BearingTower_*.dxf (3 files),Fiber Laser,Al 6061-T6 Plate,2.0-2.5 mm x 6,0.148,+/-0.10 mm
+"CAD/DXF/PTO_Sprocket_{25_45T,35_44T,35_45T}_*.dxf",Waterjet / CNC,Al 6061-T6 Plate,2.8-3.0 mm x 4,0.34,+/-0.10 mm
+CAD/DXF/ASC_RungHook_EN19_3.2mm.dxf,Wire EDM / Laser,EN19 Alloy Steel,3.2 mm x 4,0.21,+/-0.10 mm
+CAD/DXF/LF_Folding_CSlot_Fork_6061_4.5mm.dxf,Waterjet / Mill,Al 6061-T6 Plate,4.5 mm x 1,0.082,+/-0.15 mm
+CAD/DXF/MK_PivotBridgePlate & Stanchions.dxf,Waterjet / Mill,Al 6061-T6 Plate,5.0 mm x 3,0.142,+/-0.10 mm
+CAD/DXF/SF_Ascent_CarabinerAnchorEye.dxf,Waterjet / Mill,Al 6061-T6 Plate,5.0 mm x 1,0.011,+/-0.10 mm

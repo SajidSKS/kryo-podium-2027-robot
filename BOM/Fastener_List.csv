@@ -1,0 +1,9 @@
+Fastener_Spec,Material,Qty,Location_Use
+M5 x 10 mm SHCS Bolt,12.9 Alloy Steel,36,"Baseplate, corner brackets, bearing towers"
+M5 Sliding Hammer T-Nut (2020),Carbon Steel Zinc,36,2020 T-slot channel anchoring
+M4 x 12 mm SHCS + Nyloc,SS304,28,"Bearing pedestals, Cycle chute, Marksman stanchions"
+M3 x 8/12/20 mm SHCS + Brass Standoffs,SS304 / Brass,48,"NUCLEO A/B, 8x IBT-2, ToF, R8EF, IMU, Expanders"
+608ZZ Bearing (8x22x7),Bearing Steel,4,Rear wheel axles + winch support
+6000ZZ Bearing (10x26x8),Bearing Steel,2,Marksman pivot shaft D10
+6801-2RS / 6001 Bearing (12mm ID),Bearing Steel,12,"Front PTO axle, Jackshaft B/C, StubShaft D"
+E-Clips / Retaining Circlips Ø8/10/12,Spring Steel,16,Axial shaft retention on wheels & PTO

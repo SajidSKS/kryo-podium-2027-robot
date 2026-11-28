@@ -1,0 +1,11 @@
+Part_Name,Profile,Qty,Cut_Length_mm,Total_Length_mm,End_Machining_Notes
+CH_SideRail_2020_L/R,2020 Al6063-T5,2,306.0,612.0,Dual Ø24.4mm axle bores (-98/+104) + Ø22mm rear motor bore
+CH_PortalUpright_2020_L/R,2020 Al6063-T5,2,300.0,600.0,Rear Lift/Ascent shared portal X=-142 (Z=84..384)
+CH_MidTower_2020_L/R,2020 Al6063-T5,2,300.0,600.0,X=-36 vertical tower; Ø14mm PTO shaft C bore on L
+CH_FrontUpright_2020_L/R,2020 Al6063-T5,2,190.0,380.0,X=+144 Cycle side guard & permanent intake anchor
+CH_UpperSideRail_Rear_L/R,2020 Al6063-T5,2,86.0,172.0,Bridges Portal (-132) to MidTower (-46) at Z=374
+CH_MidSideRail_Fwd_L/R,2020 Al6063-T5,2,160.0,320.0,Bridges MidTower (-26) to FrontUpright (+134) at Z=250
+CH_RearCrossLow_2020,2020 Al6063-T5,1,216.0,216.0,"Rear lower tie X=-142, Z=74"
+CH_UpperRearCross_2020,2020 Al6063-T5,1,216.0,216.0,"Carabiner anchor crossbar shifted fwd X=-36, Z=374"
+CH_MarksmanCrossbar_2020,2020 Al6063-T5,1,216.0,216.0,"Upper bay support X=+54, Z=250"
+TOTAL,2020 T-Slot,15,-,3332.0,3.332 m total (1x 4.0 m stock)
