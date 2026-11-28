@@ -2,7 +2,7 @@
 
 [![Engineering status](https://img.shields.io/badge/status-design%20prototype-orange)](docs/status.md) [![Python](https://img.shields.io/badge/model-Python%203.10%2B-blue)](simulation/) [![Hardware](https://img.shields.io/badge/controller-STM32G474RE-blue)](hardware/)
 
-A student engineering project developing one mobile robot for five disciplines in the ASME Engineering Games PODIUM CY2027 challenge. This repository is a portfolio-oriented design snapshot, not a released robot build or a claim of competition results.
+A student engineering project developing one mobile robot for five disciplines in the ASME Engineering Games PODIUM CY2027 challenge. This repository includes a Pass 16 digital design package and analytical models. It is not a released robot build or a claim of competition results.
 
 ## Design objectives
 
@@ -32,10 +32,10 @@ flowchart LR
 | Discipline | Current engineering direction | Status |
 |---|---|---|
 | Sprint | Skid steering, encoders, IMU, forward ToF sensing | Architecture drafted |
-| Lift | Fork and retaining keepers for an upright dumbbell; front/rear packaging | Concept, needs measured object and stability tests |
-| Cycle | Ball collection, indexing and controlled discharge | Concept, needs feed trials |
-| Marksman | Catapult with repeatable release | New design direction, not tuned |
-| Ascent | Wheel-powered PTO and crank-driven climbing | Preliminary transmission study, not load-tested |
+| Lift | Rear three-stage mast with fork and retaining keepers | CAD and calculations; needs measured object and stability tests |
+| Cycle | Permanent front intake and open-exit shooter | CAD and calculations; needs feed trials |
+| Marksman | Unloaded-start spring catapult | CAD and trajectory calculations; needs physical tuning |
+| Ascent | Wheel-powered PTO and alternating-hook climbing | CAD and calculations; not load-tested |
 
 ## Repository contents
 
@@ -46,8 +46,10 @@ flowchart LR
 | `firmware/` | Interface and state-machine requirements; no deployable firmware claimed |
 | `simulation/` | Runnable analytical PTO and differential-drive models |
 | `tests/` | Automated numerical and input-validation tests |
-| `cad/` | CAD integration and export checklist; original CAD not bundled |
-| `.github/workflows/` | Test workflow for GitHub Actions |
+| `CAD/` | Pass 16 FreeCAD master and subassemblies, STEP, STL and DXF exports, component library |
+| `BOM/` | Parts, procurement and cutting lists |
+| `Documentation/` | Engineering, validation and operation reports; hardware verification checklist |
+| `cad/` | Earlier PTO model and macro; see its README for revision scope |
 
 ## Run the engineering models
 
@@ -63,7 +65,7 @@ The models estimate transmission torque/speed, ideal climb duration, and differe
 
 ## Current limitations
 
-A historical 27 November integration study reported a parked CAD envelope of 388 × 390 × 387 mm and nominal mass of 16.42 kg against a 15 kg competition limit. That revision used a side mast and is superseded by the requirement for front/rear access without lateral chassis motion. Those dimensions and mass are **not** validation of the revised design. Hardware trials, updated mass/CG estimates and a fresh interference review remain open.
+A historical 27 November side-mast study reported a parked envelope of 388 × 390 × 387 mm and nominal mass of 16.42 kg. The newer Pass 16 report estimates a 381.98 × 368.00 × 388.50 mm starting envelope and 13.557 kg mass, and reports zero clashes across 13 simulated poses. These are digital design results from the [engineering report](Documentation/Final_Engineering_Report.pdf) and [validation report](Documentation/Validation_Report.pdf), not measured hardware results or independent confirmation of rule compliance. The report references validation scripts that are not included here. Physical mass, stability, mechanism performance, safety and current official rules still need verification. See the [known limitations](Documentation/Known_Limitations.md).
 
 See [engineering status](docs/status.md), [verification plan](docs/verification.md) and [source register](docs/sources.md).
 

@@ -1,5 +1,5 @@
 # CAD integration
 
-Original FreeCAD and SolidWorks models are not included in this package. Add the team-approved latest native model, STEP export and a preview image here when available. Do not use generic robot renders as evidence of this robot's design.
+This lower-case directory contains an earlier wheel-PTO FreeCAD model, macro and preview. The newer Pass 16 integrated assembly is in [`../CAD/PODIUM_Master.FCStd`](../CAD/PODIUM_Master.FCStd), with subassemblies and STEP, STL and DXF exports under `../CAD/`. The corresponding reports are in `../Documentation/` and parts lists in `../BOM/`.
 
-Suggested deliverables: assembly, chassis, lift/ascent module, cycle module, marksman module, hardware envelopes and a revision-tagged placement register. Include stowed/deployed envelopes, moving-part clearance, fastening/load paths, mass properties and an interference report. Verify the current front/rear-only approach requirement rather than copying the superseded side-mast geometry.
+Use the revision and assumptions in the reports when comparing results. Digital geometry and interference checks do not replace physical fit, load or safety testing.

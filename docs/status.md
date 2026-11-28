@@ -1,4 +1,4 @@
-# Engineering status — 2026-11-27
+# Engineering status — 2026-11-28
 
 ## Decision log
 
@@ -15,8 +15,8 @@
 
 ## Historical versus current
 
-The side-mast FreeCAD revision C reported 388 × 390 × 387 mm parked envelope and 16.42 kg nominal mass. It does not represent the latest front/rear-only direction. Do not reuse its interference, mass or motion claims for the new layout without rerunning them. The two-wheel PTO study is a separate proposal, not a verified assembly in that historical model.
+The side-mast FreeCAD revision C reported 388 × 390 × 387 mm parked envelope and 16.42 kg nominal mass. It does not represent the newer Pass 16 rear Lift/Ascent and front Cycle layout. The repository now includes the [Pass 16 assembly](../CAD/PODIUM_Master.FCStd), [engineering report](../Documentation/Final_Engineering_Report.pdf), [validation report](../Documentation/Validation_Report.pdf), [operation guide](../Documentation/Mechanism_Operation_Guide.pdf), and [BOM](../BOM/). The reports give a 381.98 × 368.00 × 388.50 mm starting envelope, 13.557 kg calculated mass and zero clashes in 13 digital poses. Their referenced `Engineering/` validation scripts are not included, so these reported results have not been rerun from source in this repository. They do not establish physical or official-rule compliance.
 
 ## Release gates
 
-No fabrication release until the revised assembly, electrical design, rule interpretation, mass budget, stability analysis and load-bearing tests are reviewed. Do not publish the team's unpublished competition details or original files without permission.
+Before fabrication or competition claims, review the assembly and electrical design, independently check the current official rules and Q&A, and measure mass, stability and load-bearing performance on hardware.
