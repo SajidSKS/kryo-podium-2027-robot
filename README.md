@@ -51,6 +51,8 @@ flowchart LR
 | `Documentation/` | Engineering, validation and operation reports; hardware verification checklist |
 | `cad/` | Earlier PTO model and macro; see its README for revision scope |
 
+See the [December engineering review](docs/december-design-review.md) for the latest layout and mechanism work.
+
 ## Run the engineering models
 
 Python 3.10+; standard library only.
