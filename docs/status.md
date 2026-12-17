@@ -1,4 +1,6 @@
-# Engineering status — 2026-11-28
+# Engineering status
+
+See the [17 December snapshot](updates/2026-12-17.md) for current discipline work and verification gaps. The decision log below describes the 28 November baseline; it does not declare a current wiring or CAD release.
 
 ## Decision log
 

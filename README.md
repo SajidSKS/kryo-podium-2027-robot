@@ -2,17 +2,17 @@
 
 [![Engineering status](https://img.shields.io/badge/status-design%20prototype-orange)](docs/status.md) [![Python](https://img.shields.io/badge/model-Python%203.10%2B-blue)](simulation/) [![Hardware](https://img.shields.io/badge/controller-STM32G474RE-blue)](hardware/)
 
-A student engineering project developing one mobile robot for five disciplines in the ASME Engineering Games PODIUM CY2027 challenge. This repository includes a Pass 16 digital design package and analytical models. It is not a released robot build or a claim of competition results.
+A student engineering project developing one mobile robot for five disciplines in the ASME Engineering Games PODIUM CY2027 challenge. Pass 16 is the historical integrated CAD package. Later discipline work is tracked separately in the [17 December engineering snapshot](docs/updates/2026-12-17.md); it is not a new integrated release. It is not a released robot build or a claim of competition results.
 
 ## Design objectives
 
 - Integrate Sprint, Lift, Cycle, Marksman and Ascent into a single compact platform.
 - Use a four-wheel, non-omnidirectional drivetrain with aluminium T-slot framing and an aluminium sheet base.
-- Separate drive/navigation and mechanism control across two STM32 NUCLEO-G474RE boards.
+- Use two STM32 NUCLEO-G474RE boards to provide sufficient pins and interfaces. The final I/O split must be reconciled with the wiring and firmware.
 - Investigate reusing two traction motors to power the ladder-climbing crank via a selectable power take-off (PTO).
 - Track mass, packaging, control interfaces and verification rather than treating CAD motion as hardware validation.
 
-## System architecture
+## Pass 16 architecture (historical)
 
 ```mermaid
 flowchart LR
@@ -29,7 +29,7 @@ flowchart LR
   P --> K[Climbing crank]
 ```
 
-| Discipline | Current engineering direction | Status |
+| Discipline | Pass 16 engineering direction | Status at Pass 16 |
 |---|---|---|
 | Sprint | Skid steering, encoders, IMU, forward ToF sensing | Architecture drafted |
 | Lift | Rear three-stage mast with fork and retaining keepers | CAD and calculations; needs measured object and stability tests |

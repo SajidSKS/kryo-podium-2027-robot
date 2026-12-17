@@ -1,4 +1,6 @@
-# December engineering review
+# Early December engineering review
+
+For subsequent work and evidence, see the [17 December snapshot](updates/2026-12-17.md).
 
 The [Pass 16 package](../CAD/PODIUM_Master.FCStd) is the integrated model available in this repository. Use it as the reference when comparing the December layout and mechanism studies.
 
