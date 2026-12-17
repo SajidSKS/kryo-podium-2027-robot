@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Printed bore measurement on the earlier B trial | Team reported about 7.6 mm from nominal 8.20 mm CAD. The next coupon was changed to 8.60 mm CAD (7.10 mm flat-to-back, 5 mm coupon depth). | The new printed bore, actual usable motor flat and full-depth engagement were not verified. The coupon omits the fastener pocket. |
 | Visible wobble | A team video showed apparent side-to-side runout. | No dial-indicator result. Shaft straightness, seating, screw pressure, tyre fit and printed geometry are unconfirmed causes. |
-| Restrained-wheel bench observation | Team reported about 12 V at commanded full duty and about or slightly above 2 A at the supply; the wheel/tyre held in this observation. | Fixture, duration, current limiting, per-motor versus supply current and torque are not documented. This is not a stall-current rating, torque rating, strength validation or recommendation to repeat the stall. |
+| Restrained-wheel motor test | The team reported a highest observed current of **approximately 10–11 A**. The wheel/tyre held during the reported test. | The measurement point (individual motor or supply), peak duration, current limiting and torque are not documented. Treat this as an observed peak, not a continuous current, rated stall current, torque rating, or wheel strength validation. |
 | Print status | One physical hub/rim was printed; handedness is not confirmed. The remaining three were not started when last reported. | Identify the physical part before preparing another handed plate. No completed four-wheel set is claimed. |
 
 ## Static CalculiX case set A: S1 ABS hub
